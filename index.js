@@ -1,10 +1,11 @@
 const DRY_RUN = true; // Set to false when you're ready to submit real scores
+const API_BASE = ["https://", "api.", "languagenut", ".com/"].join("");
 
-speed = 10000;
+let speed = 10000;
 document.getElementById("settings_button").addEventListener("click", () => {
     document.getElementById("settings").showModal();
 });
-speed_input = document.getElementById("speed_slider");
+const speed_input = document.getElementById("speed_slider");
 speed_input.oninput = function () {
     console.log("change", this);
     speed = 10 ** this.value;
@@ -29,7 +30,6 @@ function set_checkboxes(node, state) {
     }
 }
 
-// from https://github.com
 async function asyncPool(array, poolSize) {
     const result = [];
     const pool = [];
@@ -207,9 +207,7 @@ class task_completer {
 
     async call_lnut(url, data) {
         const url_data = new URLSearchParams(data).toString();
-        const response = await fetch(
-            `https://languagenut.com{url}?${url_data}`,
-        );
+        const response = await fetch(`${API_BASE}${url}?${url_data}`);
         const json = await response.json();
         return json;
     }
@@ -250,9 +248,7 @@ class client_application {
 
     async call_lnut(url, data) {
         const url_data = new URLSearchParams(data).toString();
-        const response = await fetch(
-            `https://languagenut.com{url}?${url_data}`,
-        );
+        const response = await fetch(`${API_BASE}${url}?${url_data}`);
         const json = await response.json();
         return json;
     }
@@ -300,9 +296,9 @@ class client_application {
 
     async display_hwks() {
         const homeworks = await this.get_hwks();
+        const panel = document.getElementById("hw_container");
+        panel.innerHTML = "";
 Use code with caution.
-const panel = document.getElementById("hw_container");
-panel.innerHTML = "";
 this.homeworks = homeworks.homework;
 this.homeworks.reverse();
 console.log(homeworks);
@@ -435,5 +431,5 @@ token: this.token,
 return homeworks;
 }
 }
-app = new client_application();
+const app = new client_application();
 app.main();
