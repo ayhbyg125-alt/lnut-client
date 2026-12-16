@@ -1,4 +1,4 @@
-# lnut-client
+# better lnut-client
 
 a hacked client for languagenut, that autocompletes repetitive tasks. makes languagenut homework less of
 a grind, so you can focus on things that actually help you learn. 
